@@ -1,15 +1,18 @@
 import express from "express";
-import { postQS, getAllQA, postANS,deleteQA} from "../controller/helpController.js";
-
+import {
+	deleteQA,
+	getAllQA,
+	postANS,
+	postQS,
+} from "../controller/helpController.js";
+import { adminAuth } from "../middleware/auth.js";
 
 const router = express.Router();
 
+router.post("/", postQS);
+router.post("/:id/answer", adminAuth, postANS);
+router.delete("/:id", adminAuth, deleteQA);
 
-router.post("/",postQS);
-router.post("/:id/answer",postANS);
-router.delete("/:id", deleteQA);
-
-router.get("/",getAllQA);
-
+router.get("/", getAllQA);
 
 export default router;

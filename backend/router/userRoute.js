@@ -1,5 +1,12 @@
 import express from "express";
-import { signup, signin, sendOtpController, verifyOtp, updatePass } from "../controller/userController.js";
+import {
+	sendOtpController,
+	signin,
+	signup,
+	updatePass,
+	verifyOtp,
+} from "../controller/userController.js";
+import { passwordResetAuth } from "../middleware/auth.js";
 
 const router = express.Router();
 
@@ -9,11 +16,10 @@ router.post("/signin", signin);
 
 router.post("/sendotp", sendOtpController);
 router.post("/getotp", verifyOtp);
-router.post("/updatepass", updatePass);
+router.post("/updatepass", passwordResetAuth, updatePass);
 
-router.get("/test",(req,res)=>{
-    res.json({message:" user Router working"})
-})
-
+router.get("/test", (_req, res) => {
+	res.json({ message: " user Router working" });
+});
 
 export default router;
